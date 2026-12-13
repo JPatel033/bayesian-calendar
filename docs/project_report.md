@@ -50,6 +50,40 @@ All nine input variables have directed edges into ExamSuccess.
 
 The network therefore represents the assumption that examination success depends on concept difficulty, concept mastery, available preparation time, stress, and the selected study action.
 
+
+### Bayesian Network Diagram
+
+The following diagram shows the structure of the implemented Bayesian Network.
+
+```mermaid
+flowchart TB
+    subgraph Concepts["Concept Difficulty and Mastery"]
+        D1["Difficulty1"]
+        D2["Difficulty2"]
+        D3["Difficulty3"]
+        M1["Mastery1"]
+        M2["Mastery2"]
+        M3["Mastery3"]
+    end
+    subgraph Context["Student Context"]
+        DAYS["DaysRemaining"]
+        STRESS["StressLevel"]
+    end
+    ACTION["StudyAction"]
+    SUCCESS["ExamSuccess (No / Yes)"]
+    D1 --> SUCCESS
+    D2 --> SUCCESS
+    D3 --> SUCCESS
+    M1 --> SUCCESS
+    M2 --> SUCCESS
+    M3 --> SUCCESS
+    DAYS --> SUCCESS
+    STRESS --> SUCCESS
+    ACTION --> SUCCESS
+```
+
+This network contains 10 variables and 9 directed edges. All nine input variables point to the ExamSuccess outcome variable.
+
 ### 3.2 Variable Definitions
 
 | Variable | Possible States |
