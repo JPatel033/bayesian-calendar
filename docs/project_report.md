@@ -304,6 +304,22 @@ These results demonstrate the interaction between probabilistic examination-succ
 
 The recommendations are outcomes of the current handcrafted model, not empirically validated advice.
 
+### 7.5 Discussion of Results
+
+The results show how the recommended study action changes depending on a student's preparation, the difficulty of the course material, the time remaining before the exam, and the student's stress level. The three scenarios also demonstrate that the action with the highest probability of exam success is not necessarily the action with the highest expected utility.
+
+For the well-prepared student, Light Study is recommended. Its exam success probability is 84%, compared with 72% for Rest and 94% for Intensive Study. Although Intensive Study has the highest success probability, its stress cost is also higher. After applying the utility function, Light Study receives an expected utility of 76, compared with 74 for Intensive Study and 72 for Rest. This shows how the model balances exam performance against the additional stress associated with studying.
+
+The struggling student receives a Rest recommendation. Intensive Study increases the estimated exam success probability to 12.5%, compared with 2% for Rest. However, the stress penalty reduces the expected utility of Intensive Study to -17.5, while Rest has an expected utility of 2. This result shows that the current utility function places a significant penalty on intensive studying when a student's stress level is already high. It also shows a limitation of the model: recommending rest may not address the student's underlying difficulty with the course material.
+
+The overwhelmed student also receives a Rest recommendation. In this scenario, Rest and Light Study both have an expected utility of approximately 10.67. The decision engine selects Rest because it appears first in the action evaluation order when the utilities are equal. Intensive Study has a higher estimated exam success probability of 32.67%, but its stress penalty reduces its expected utility to approximately 2.67. This scenario demonstrates that the utility function can favour a less demanding action even when another action has a higher predicted probability of success.
+
+One important design decision in this project was to use handcrafted probability distributions and conditional probability values rather than training the network on a real student dataset. I selected the scoring assumptions and parameters to demonstrate how difficulty, mastery, time remaining, stress, and study actions can influence exam success. As a result, the numerical probabilities should be interpreted as estimates produced by the model, not as experimentally validated predictions of actual student performance.
+
+The utility function also has a direct effect on the recommendations. Changing the stress penalties or the probability formula could produce different recommendations for the same student. This is an important trade-off in decision-making systems: the recommended action depends not only on predicted outcomes, but also on how those outcomes are valued.
+
+Overall, the scenarios demonstrate that the Bayesian network performs probabilistic inference and that the decision engine compares all three available actions using expected utility. They also helped identify areas where the model could be improved, particularly by using real student data, testing different utility weights, and introducing more targeted study actions. I consider this project a working prototype of a personalized study-planning system rather than a validated tool for predicting real exam performance.
+
 ## 8. Google Calendar Integration
 
 The system integrates with Google Calendar through the Google Calendar API and OAuth 2.0 authentication.
