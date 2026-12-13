@@ -451,3 +451,9 @@ The selected action is then connected to Google Calendar, allowing the system to
 Although the current model relies on handcrafted assumptions and has several limitations, it provides a working demonstration of probabilistic reasoning, decision-making under uncertainty, and integration with an external calendar service.
 
 The project also provides a foundation for future improvements using real student data and more advanced personalized scheduling techniques.
+
+## 13. Project Repository and Video Presentation
+
+GitHub Repository: https://github.com/JPatel033/bayesian-calendar
+
+Video Presentation: https://drive.google.com/file/d/1hRkSJyVOEVpbAxexVJxBgMR7Jc44CJrB/view
